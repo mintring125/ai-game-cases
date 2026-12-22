@@ -198,3 +198,38 @@ def render(cases: list[dict]) -> str:
   var platform = "all";
   function apply() {
     var q = (search && search.value || "").trim().toLowerCase();
+    cards.forEach(function (card) {
+      var okPlatform = platform === "all" || card.getAttribute("data-platform") === platform;
+      var okText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.hidden = !(okPlatform && okText);
+    });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      platform = btn.getAttribute("data-filter");
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      apply();
+    });
+  });
+  if (search) search.addEventListener("input", apply);
+})();
+</script>
+</body>
+</html>
+""" % (UPDATED, len(cases), count_bits, "\n".join(cards))
+
+
+def main() -> None:
+    cases = json.loads((ROOT / "cases.json").read_text(encoding="utf-8"))
+    if not isinstance(cases, list):
+        raise SystemExit("cases.json must be an array")
+    page = render(cases)
+    (ROOT / "index.html").write_text(page, encoding="utf-8")
+    extra = Path("/workspace/ai-game-cases.html")
+    if extra.parent.is_dir():
+        extra.write_text(page, encoding="utf-8")
+    print("wrote %s (%d cases)" % (ROOT / "index.html", len(cases)))
+
+
+if __name__ == "__main__":
+    main()
