@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"Threads": "스레드", "Instagram": "인스타그램", "X": "X"}
-UPDATED = "2026-12-31"
+UPDATED = "2027-01-01"
 
 
 def esc(value: object) -> str:
